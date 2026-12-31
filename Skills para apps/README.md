@@ -8,6 +8,41 @@ Colección de skills para diseñar, construir y hacer crecer apps móviles. Se u
 
 Las skills vienen de tres fuentes (ver las licencias en el repositorio) y estaban escritas con ejemplos web. Se adaptaron para móvil **sin quitar nada**: lo web quedó como referencia y se agregó el equivalente nativo. El puente está en [`MOBILE.md`](MOBILE.md): léelo primero.
 
+## Cómo usar este repositorio con Claude
+
+Claude Code solo carga skills desde `.claude/skills/<nombre>/SKILL.md`, una carpeta por skill. Acá están agrupadas en subcarpetas, así que primero hay que instalarlas con el script del repositorio:
+
+```bash
+./instalar.sh
+```
+
+Eso las deja en `~/.claude/skills`, disponibles en todos tus proyectos. Para instalarlas solo en una app:
+
+```bash
+./instalar.sh --proyecto ../mi-app
+```
+
+Otras opciones: `--desinstalar` quita lo que instaló el script, y `--forzar` pisa skills ajenas con el mismo nombre (por defecto no las toca). Para actualizar, `git pull` y volver a correrlo. El script usa `bash`; en Windows sirve desde Git Bash o WSL. Después de instalar, abrí Claude Code de nuevo.
+
+### Cómo pedir una app
+
+```text
+Quiero hacer una app de [idea en una frase] para [quién la usaría].
+Usá la skill design-for-retention y llevame de la idea a un diseño
+pensado para retención en la primera semana. No decidas la parte
+técnica: la elijo yo. Preguntame lo que necesites en un solo mensaje
+y guardá el resultado en docs/RETENTION-DESIGN.md.
+```
+
+Con el diseño hecho, se construye pidiendo cada pieza con el stack elegido: «implementá la primera sesión en Compose siguiendo docs/RETENTION-DESIGN.md».
+
+Otros pedidos útiles:
+
+- App que ya existe: «Usá `grow-app` para ver por qué no vuelven los usuarios» o «Usá `improve-app` para arreglar este flujo».
+- Una pieza suelta: `aha-moment`, `week-one-playbook`, `reengagement`, `ux-writing-app`, `store-presence`.
+- Revisar una pantalla: `steve-jobs-design-review` o `ux-heuristics`.
+- `prototype` y `learn-taste` no se activan solas: se invocan con `/prototype` y `/learn-taste`.
+
 ## Cómo está organizado
 
 | Carpeta | Para qué |
