@@ -22,7 +22,7 @@ Intake answers, date started, project specifics.
 | 5 | microinteractions | pending | DESIGN.md, EXPERIMENTS.md | |
 | 6 | made-to-stick | pending | POSITIONING.md, EXPERIMENTS.md | |
 | 7 | influence-psychology | pending | POSITIONING.md, EXPERIMENTS.md | |
-| 8 | high-perf-browser / mobile performance variant | pending | DESIGN.md, EXPERIMENTS.md | |
+| 8 | high-perf-browser (web) / mobile-performance (native) | pending | DESIGN.md, EXPERIMENTS.md | |
 | 9 | steve-jobs-design-review | pending | PRODUCT.md, DESIGN.md, EXPERIMENTS.md | |
 Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>
 

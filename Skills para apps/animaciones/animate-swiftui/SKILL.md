@@ -30,7 +30,7 @@ Two failure modes, and the first is worse:
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
 2. **Always scope animation to a value.** Use `.animation(_:value:)` or `withAnimation`; never the deprecated implicit form with no `value`. Prefer `withAnimation` at the point of the state change for user-initiated motion.
-3. **Springs by default for anything the user touches.** Time-based animations are for short system transitions the user watches.
+3. **Springs by default for anything the user touches.** Time-based animations are for short system transitions the user watches. Use the project's motion tokens (`Movimiento` in [../../MOTION-TOKENS.md](../../MOTION-TOKENS.md)) instead of loose numbers; if nothing fits, propose a new token.
 4. **Reduced motion ships with the animation**, not as a follow-up.
 5. **Feel is judged on a device, in a Release build,** on the oldest supported hardware, not in the Simulator or Previews.
 

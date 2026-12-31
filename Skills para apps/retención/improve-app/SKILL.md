@@ -53,7 +53,7 @@ Before sending, check:
 | 5 | microinteractions | Does every action feel alive, or dead? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
 | 6 | made-to-stick | Do the in-app words land, or read as jargon? | Extends docs/POSITIONING.md, docs/EXPERIMENTS.md |
 | 7 | influence-psychology | Do the paywall and upgrade moments persuade honestly? | Extends docs/POSITIONING.md, docs/EXPERIMENTS.md |
-| 8 | high-perf-browser (web) / improve-animations performance (native) | Does the app feel fast where users touch it? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
+| 8 | high-perf-browser (web) / mobile-performance (native) | Does the app feel fast where users touch it? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
 | 9 | steve-jobs-design-review | Is the whole experience insanely great, or just better? | Extends docs/PRODUCT.md, docs/DESIGN.md, docs/EXPERIMENTS.md |
 
 ## Operating Rules
@@ -189,7 +189,7 @@ the plan. Done when `docs/IMPROVE-APP-PLAN.md` exists with every phase statused 
 
 ### Phase 8, Make it feel fast where users touch it (high-perf-browser, or the mobile variant)
 
-**Native mobile variant (Compose, SwiftUI, React Native/Expo).** The browser metrics below (INP, LCP, CLS) don't exist in an app. Use the same logic with mobile metrics: **cold start and time to first usable screen**, **frame time and dropped frames on the key interactions**, **app-not-responding / hang rate**, **crash rate**, memory, and battery. Measure on a real, slow device in a release build; use Android vitals and Macrobenchmark, Xcode Organizer, MetricKit and Instruments, and the field data of each store console as the lines in the sand, and record the baselines as performance rows. Hide remaining latency with skeletons and optimistic updates over local data. For animation jank invoke `improve-animations performance` (see its PERFORMANCE-MOBILE.md). See [../../MOBILE.md](../../MOBILE.md).
+**Native mobile variant (Compose, SwiftUI, React Native/Expo).** The browser metrics below (INP, LCP, CLS) don't exist in an app. Use the same logic with mobile metrics: **cold start and time to first usable screen**, **frame time and dropped frames on the key interactions**, **app-not-responding / hang rate**, **crash rate**, memory, and battery. Measure on a real, slow device in a release build; use Android vitals and Macrobenchmark, Xcode Organizer, MetricKit and Instruments, and the field data of each store console as the lines in the sand, and record the baselines as performance rows. Hide remaining latency with skeletons and optimistic updates over local data. Invoke the `mobile-performance` skill for the measurement and fix order (startup, hangs, memory, battery, size) and `improve-animations performance` (see its PERFORMANCE-MOBILE.md) for animation jank. See [../../MOBILE.md](../../MOBILE.md).
 
 
 **Purpose:** Fix perceived slowness on the interactions and entry views users feel — speed is part of the experience, not a back-end afterthought.

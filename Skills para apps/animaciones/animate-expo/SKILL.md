@@ -34,7 +34,7 @@ Two failure modes, and the first is worse:
 
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
 2. **Reanimated, not core `Animated`.** Core `Animated` can't run gesture logic (thresholds, release springs) on the UI thread, and `useNativeDriver` refuses anything but transform and opacity anyway. Reanimated worklets run on the UI thread and keep running while JS is busy.
-3. **No approximated values.** Curves and spring configs come from the tables below.
+3. **No approximated values.** Curves and spring configs come from the tables below. In GoodApps apps they are mirrored as shared tokens (`movimiento` in `theme/movimiento.ts`, table in [../../MOTION-TOKENS.md](../../MOTION-TOKENS.md)): import them instead of writing numbers in a screen.
 4. **Reduced motion ships with the animation**, not as a follow-up.
 5. **Feel is judged on a release build on the slowest device you support.** Nothing else counts as verified.
 

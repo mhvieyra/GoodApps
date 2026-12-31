@@ -35,7 +35,7 @@ Two failure modes, and the first is worse:
 1. **Run the sequence in order.** Steps 1 and 2 gate everything.
 2. **Defer state reads.** Animated values that change every frame are read inside `graphicsLayer { }`, `drawBehind { }`, `offset { }` or a custom `layout`, never in composition. Moving only the read into the lambda is what counts; switching to the lambda modifier and still reading the value outside it changes nothing.
 3. **Pass hot values as lambdas** (`() -> Float`) so the child can read them late without recomposing its parent.
-4. **Prefer the Material motion tokens.** Use `MaterialTheme.motionScheme` for spatial (position, size, shape) and effects (color, alpha) specs. The expressive scheme is still behind an experimental opt-in; check the Material 3 version in the project before using it. If the project has its own tokens, extend them, don't invent parallel ones.
+4. **Use the project's motion tokens first.** In GoodApps apps they are `Movimiento` in `ui/Movimiento.kt` (table in [../../MOTION-TOKENS.md](../../MOTION-TOKENS.md)): `Movimiento.asentar()`, `reubicar()`, `hoja()`, `presionar()`, `entrada()`, `salida()`, `reducido()`. If the project has no tokens, use `MaterialTheme.motionScheme` for spatial (position, size, shape) and effects (color, alpha) specs; the expressive scheme is still behind an experimental opt-in, so check the Material 3 version first. If nothing fits, propose a new token; don't write a loose number in a screen.
 5. **Reduced motion ships with the animation**, not as a follow-up.
 6. **Feel is judged on a release build on the slowest device you support.** Debug builds and the emulator don't count.
 
