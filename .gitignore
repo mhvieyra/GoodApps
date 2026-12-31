@@ -1,0 +1,21 @@
+# Android / Gradle
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Claves de firma: NUNCA se suben
+*.jks
+*.keystore
+keystore.properties
+firma/
+CLAVES*
+
+# Sistema
+.DS_Store
+Thumbs.db
