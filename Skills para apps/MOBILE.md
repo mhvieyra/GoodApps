@@ -13,8 +13,9 @@ Regla general: **los principios no cambian, las herramientas sí.** Interrumpibi
 | Pulir detalles, decidir si animar | `emil-design-eng` | `emil-design-eng` | `emil-design-eng` |
 | Movimiento estilo Apple | `apple-design` (sección móvil) | `apple-design` + `animate-swiftui` | `apple-design` + `animate-expo` |
 | Guías de diseño de la plataforma | `android-material-design` | `ios-hig-design` | ambas, según el dispositivo |
-| Escribir el lenguaje bien | `write-kotlin` | `write-swift` | (TypeScript: no hay skill aún) |
+| Escribir el lenguaje bien | `write-kotlin` | `write-swift` | `write-typescript` |
 | Revisar rendimiento de animaciones | `improve-animations` → `PERFORMANCE-MOBILE.md` | igual | igual |
+| Rendimiento de la app (arranque, cuelgues, batería, tamaño) | `mobile-performance` | `mobile-performance` | `mobile-performance` |
 | Probar con datos extremos | `break-ui` → `CATALOG-MOBILE.md` | igual | igual |
 | Variantes para comparar | `prototype` → `PICKER-MOBILE.md` | igual | igual |
 
@@ -72,6 +73,8 @@ Las skills piden "valores sin aproximar". Para móvil, los números concretos (r
 - **Compose**: usar los resortes de `MaterialTheme.motionScheme` (Material 3 Expressive los expone como especificaciones "spatial" y "effects", en velocidades rápida, por defecto y lenta). Las APIs expresivas siguen marcadas como experimentales, hay que optar explícitamente por usarlas.
 - **SwiftUI**: `.spring(duration:bounce:)` con `bounce: 0` como base y rebote solo en gestos con inercia.
 - **Reanimated**: los `springConfig` de la tabla de `animate-expo`.
+
+**Los tokens propios de GoodApps ya existen:** [`MOTION-TOKENS.md`](MOTION-TOKENS.md) (con `Movimiento.kt` en la plantilla de Compose). Usalos antes que cualquier otro valor.
 
 Cuando una skill diga "valor de la tabla" y la tabla sea web, tomá la **intención** (rápido, sin rebote, desacelerado) y traducila a estos tokens.
 

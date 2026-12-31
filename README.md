@@ -25,6 +25,7 @@ Nació con **Good Travel**, una app de viajes, y acá está todo lo que se puede
 | `docs/` | El sistema de diseño completo y un ejemplo de importación de archivos |
 | `plantilla/` | Proyecto Android mínimo con tema, componentes, gráfico y una pantalla de muestra |
 | `tools/` | Script que genera las fronteras del mapa a partir de Natural Earth |
+| `Skills para apps/` | 49 skills para diseñar, animar, construir y hacer crecer apps (Compose, SwiftUI, React Native/Expo). Empezá por su `README.md` y `MOBILE.md` |
 
 ## Tipografías
 La plantilla usa **Arg Pro Rounded Bold** e **Inter** (licencia OFL). Podés usar las que prefieras: reemplazá los archivos de `plantilla/app/src/main/res/font/` y ajustá `ui/Theme.kt`.

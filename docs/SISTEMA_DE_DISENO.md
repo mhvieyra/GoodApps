@@ -157,3 +157,13 @@ Ver `GUIA_IMPORTAR.md`. Es un buen patrón para cualquier app: un JSON con un ca
 - El porcentaje es de países soberanos distintos sobre 195. Los territorios (Puerto Rico) se pintan aparte pero cuentan para su soberano (Estados Unidos).
 - Cuentan los viajes que ya empezaron, los países sumados con «Estoy acá» y tu país de origen.
 - Privacidad: la ubicación se pide solo al tocar el botón, es aproximada y no se guardan coordenadas, solo el código del país y el día.
+
+## 13. Movimiento
+
+- Una sola fuente de valores: `ui/Movimiento.kt` (Compose), con la tabla maestra y las versiones para SwiftUI y React Native en `Skills para apps/MOTION-TOKENS.md`. Ninguna pantalla escribe una duración, una curva o un resorte suelto.
+- Lo que se toca o se puede interrumpir usa **resorte** (`asentar` por defecto, sin rebote; `reubicar` y `hoja` con un poco de rebote solo después de un gesto con inercia). Las curvas fijas son para lo que se mira sin tocar.
+- Respuesta al toque: 160 ms y escala 0,97. Entradas desde escala 0,95 con opacidad; salidas un poco más rápidas (200 ms contra 250 ms) y por el mismo eje.
+- Lo que se repite cien veces por día (cambiar de pestaña, abrir el teclado, desplazarse) no se anima. Las pestañas no se deslizan.
+- Movimiento reducido: se entrega con la animación. Menos y más suave, no cero: se cambia desplazamiento por un fundido corto (`Movimiento.reducido()`).
+- Se juzga en un dispositivo real, en versión de lanzamiento. Los valores de resorte de Compose son una traducción de los de Apple y se afinan ahí.
+

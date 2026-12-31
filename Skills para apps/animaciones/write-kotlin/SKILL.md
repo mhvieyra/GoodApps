@@ -1,6 +1,6 @@
 ---
 name: write-kotlin
-description: How to write modern Kotlin well for Android and Compose apps, null safety, sealed types and exhaustive when, data and value classes, scope functions, coroutines and Flow with structured concurrency and the right dispatchers, StateFlow for UI state, context parameters and explicit backing fields (stable in Kotlin 2.4), Compose stability and state, kotlinx.serialization, testing, and the language mistakes agents commonly make. Use when writing, reviewing, or migrating Kotlin, or when a coroutine leak, a crash on the wrong thread, a recomposition storm, or a nullability or concurrency bug needs fixing. For Swift use `write-swift`.
+description: How to write modern Kotlin well for Android and Compose apps, null safety, sealed types and exhaustive when, data and value classes, scope functions, coroutines and Flow with structured concurrency and the right dispatchers, StateFlow for UI state, context parameters and explicit backing fields (stable in Kotlin 2.4), Compose stability and state, kotlinx.serialization, testing, and the language mistakes agents commonly make. Use when writing, reviewing, or migrating Kotlin, or when a coroutine leak, a crash on the wrong thread, a recomposition storm, or a nullability or concurrency bug needs fixing. For Swift use `write-swift`; for TypeScript in React Native use `write-typescript`.
 ---
 
 # Writing Modern Kotlin
