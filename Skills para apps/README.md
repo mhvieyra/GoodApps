@@ -18,6 +18,20 @@ Las skills vienen de tres fuentes (ver las licencias en el repositorio) y estaba
 | `MOBILE.md` | Diccionario web → Compose / SwiftUI / React Native, y reglas propias de móvil |
 | `MOTION-TOKENS.md` | Tokens de movimiento de GoodApps, una sola tabla para las tres plataformas |
 
+## Punto de entrada: diseño para retención
+
+El objetivo del repositorio es **diseñar apps que retengan en la primera semana**. Se empieza por `design-for-retention`: toma una idea y recorre el trabajo que hace para el usuario, el momento «aha», la primera sesión, los siete primeros días, las pantallas, los textos y la ficha de la tienda, y dice qué otras skills correr y en qué orden. No decide tecnología: eso queda del lado de quien construye.
+
+| Skill | Para qué |
+| --- | --- |
+| `design-for-retention` | Orquestador: de la idea a un diseño centrado en retención (`docs/RETENTION-DESIGN.md`) |
+| `app-archetypes` | Tipos de app (seguimiento, diario, herramienta, aprendizaje, finanzas, planificador, contenido, social, marketplace, colección) con su bucle, ritmo, pantallas y error típico |
+| `aha-moment` | Definir cuándo el usuario siente el valor y acortar el camino hasta ahí |
+| `week-one-playbook` | Plan día por día de la semana 1: motivo de regreso, recompensa y qué se pide |
+| `reengagement` | Qué hacer con quien dejó de volver, la experiencia de regreso y cuándo parar |
+| `ux-writing-app` | Textos de la interfaz (botones, vacíos, errores, permisos, notificaciones, paywall) en español rioplatense e inglés |
+| `store-presence` | La ficha de la tienda como diseño de conversión y de expectativas |
+
 ## Qué skill usar según la plataforma
 
 | Necesito | Compose | SwiftUI | React Native + Expo |
@@ -32,7 +46,7 @@ Las skills vienen de tres fuentes (ver las licencias en el repositorio) y estaba
 
 ## Qué se agregó
 
-Skills nuevas:
+Skills nuevas (las de diseño de retención están en la sección de arriba):
 
 | Skill | Carpeta | Qué hace |
 | --- | --- | --- |
