@@ -15,6 +15,8 @@ Nació con **Good Travel**, una app de viajes, y acá está todo lo que se puede
 - **Una forma de trabajar**: versiones chicas, pruebas antes de entregar y claves de firma bien guardadas.
 
 ## Cómo empezar
+
+Para que Claude use este repo, ver `CLAUDE.md` y `Skills para apps/README.md`. Para armar una app con la plantilla:
 1. Mirá `docs/SISTEMA_DE_DISENO.md`: colores, tipografías, medidas y reglas.
 2. Copiá la carpeta `plantilla/` y seguí su `README.md`.
 3. Compilá con `./gradlew :app:testDebugUnitTest :app:assembleDebug`.
@@ -25,6 +27,8 @@ Nació con **Good Travel**, una app de viajes, y acá está todo lo que se puede
 | `docs/` | El sistema de diseño completo y un ejemplo de importación de archivos |
 | `plantilla/` | Proyecto Android mínimo con tema, componentes, gráfico y una pantalla de muestra |
 | `tools/` | Script que genera las fronteras del mapa a partir de Natural Earth |
+| `CLAUDE.md` | Guía para Claude: qué es el repo y cómo usarlo para hacer una app |
+| `instalar.sh` | Opcional: convierte las guías en comandos de Claude Code |
 | `Skills para apps/` | 56 skills para diseñar, animar, construir y hacer crecer apps (Compose, SwiftUI, React Native/Expo). Empezá por su `README.md` y `MOBILE.md` |
 
 ## Tipografías

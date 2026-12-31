@@ -8,6 +8,40 @@ Colección de skills para diseñar, construir y hacer crecer apps móviles. Se u
 
 Las skills vienen de tres fuentes (ver las licencias en el repositorio) y estaban escritas con ejemplos web. Se adaptaron para móvil **sin quitar nada**: lo web quedó como referencia y se agregó el equivalente nativo. El puente está en [`MOBILE.md`](MOBILE.md): léelo primero.
 
+## Cómo usar este repositorio con Claude
+
+El repositorio se usa leyéndolo: no hace falta instalar nada. El archivo `CLAUDE.md` de la raíz le dice a Claude qué es el repo y por dónde empezar.
+
+**Opción 1: trabajar dentro del repo.** Abrí Claude Code en tu copia de `GoodApps` y pedí:
+
+```text
+Quiero hacer una app para llevar el registro de los libros que leo,
+para gente que quiere leer más pero no mantiene el hábito.
+Usá este repo para diseñarla y construirla. Creá la app en la carpeta
+apps/lectura. La tecnología la elijo yo: Jetpack Compose.
+```
+
+**Opción 2: tu app en otro repo, con GoodApps como referencia.** Decile que lea el repo antes de empezar:
+
+```text
+Voy a hacer una app de [idea]. Leé primero el CLAUDE.md del repo
+GoodApps y usalo como guía para diseñarla y construirla.
+```
+
+En ese caso hay que pedírselo: el `CLAUDE.md` de un repo que está al lado no se carga solo.
+
+Claude hace preguntas, diseña la retención de la primera semana (`docs/RETENTION-DESIGN.md`), te muestra las decisiones que más pesan y, con tu aprobación, construye la app con la plataforma que elijas.
+
+Otros pedidos útiles:
+
+- App que ya existe: «Usá `grow-app` para ver por qué no vuelven los usuarios» o «Usá `improve-app` para arreglar este flujo».
+- Una pieza suelta: `aha-moment`, `week-one-playbook`, `reengagement`, `ux-writing-app`, `store-presence`.
+- Revisar una pantalla: `steve-jobs-design-review` o `ux-heuristics`.
+
+### Instalación opcional
+
+`./instalar.sh` convierte las guías en comandos de Claude Code (por ejemplo `/design-for-retention`). No es necesario. Detalles: `./instalar.sh --help`. Opciones: `--proyecto RUTA` (solo una app), `--desinstalar` y `--forzar`.
+
 ## Cómo está organizado
 
 | Carpeta | Para qué |
