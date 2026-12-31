@@ -1,6 +1,6 @@
 ---
 name: apple-design
-description: Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.
+description: Apple's approach to interface design and fluid, physical motion, with the native translation (SwiftUI, Jetpack Compose, React Native) and the web translation. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.
 ---
 
 # Apple Design
@@ -9,11 +9,11 @@ description: Apple's approach to interface design and fluid, physical motion, tr
 
 If the user runs this skill on its own, with no request attached, reply only with:
 
-> I'm ready to help you build fluid, Apple-style interfaces on the web, my knowledge comes from Apple's WWDC design talks, translated for the web.
+> I'm ready to help you build fluid, Apple-style interfaces in native apps (SwiftUI, Compose, React Native) and on the web, my knowledge comes from Apple's WWDC design talks.
 
 Otherwise, start on the request.
 
-How Apple builds interfaces that stop feeling like a computer and start feeling like an extension of you. This knowledge comes from Apple's WWDC design talks — chiefly *Designing Fluid Interfaces* (WWDC 2018) — distilled and translated into the web platform (CSS, Pointer Events, `requestAnimationFrame`, spring libraries like Motion/Framer Motion).
+How Apple builds interfaces that stop feeling like a computer and start feeling like an extension of you. This knowledge comes from Apple's WWDC design talks, chiefly *Designing Fluid Interfaces* (WWDC 2018), distilled and translated into the web platform (CSS, Pointer Events, `requestAnimationFrame`, spring libraries like Motion/Framer Motion). **For apps, read the sections as principles and go to [Native translation](#native-translation-swiftui--compose--react-native) at the end: the CSS and JS snippets are the web mapping, and a native app uses the platform's own springs, gestures and materials.**
 
 The through-line: **an interface feels alive when motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, and can be grabbed and reversed at any instant.** Springs are the tool that makes all of this natural, because they are inherently interruptible and velocity-aware.
 
@@ -291,6 +291,27 @@ Tactical rules that serve these:
 | Translucent chrome | `backdrop-filter` layer | content scrolls under |
 | Type tracking | Size-specific, never fixed | tighten large text (`-0.02em`), body near `0` |
 | Reduced motion | Cross-fade, not slide/spring | `@media (prefers-reduced-motion)` |
+
+## Native translation (SwiftUI · Compose · React Native)
+
+The principles above are Apple's, so SwiftUI is the closest to the source. Compose and React Native reach the same behaviour with different tools. Build with `animate-swiftui`, `animate-compose` or `animate-expo`; see [../../MOBILE.md](../../MOBILE.md).
+
+| Principle | SwiftUI | Jetpack Compose | React Native / Reanimated |
+| --- | --- | --- | --- |
+| Respond on touch-down | `ButtonStyle` with `configuration.isPressed`; gestures with `onChanged` | `collectIsPressedAsState()`, `Modifier.clickable` with an `interactionSource`, ripple | `Pressable` `onPressIn`, or a Gesture Handler `Tap` with `onBegin` |
+| 1:1 tracking, grab offset | `DragGesture` with `translation`, no animation while tracking | `Animatable.snapTo` per delta inside `pointerInput` / `draggable` | `Gesture.Pan()` writing a shared value in a worklet |
+| Interruptibility from the current value | State-driven springs retarget from the live value | `animatable.stop()` then read `value` on pointer down | Reanimated shared values retarget; `cancelAnimation` |
+| Spring (damping + response) | `.spring(duration:bounce:)`; `bounce: 0` default, small bounce after a fling | `spring(dampingRatio, stiffness)`; `DampingRatioNoBouncy` default | `withSpring` (`mass`/`damping`/`stiffness` or the duration-based form) |
+| Velocity handoff | `DragGesture.Value.velocity` into the spring (iOS 17+) | `VelocityTracker` or `onDragStopped` velocity into `animateTo` / `animateDecay` | `event.velocityY` into `withSpring(…, { velocity })` or `withDecay` |
+| Momentum projection | `predictedEndTranslation` | `exponentialDecay().calculateTargetValue(...)` | `withDecay`; project with the decay formula |
+| Rubber-banding | `ScrollView` has it; custom drags use a fractional offset | The overscroll effect; custom drags use a fractional offset | `ScrollView` has it on iOS; custom drags use `interpolate` with a fractional slope |
+| Translucent materials | `.background(.ultraThinMaterial)`, `.glassEffect` on the OS versions that offer it | Tonal surfaces (`surfaceContainer`), optional `Modifier.blur` on newer Android; don't fake glass on low-end devices | `expo-blur` `BlurView`; test on low-end Android |
+| Scroll-edge effects | system navigation and tab bars; `scrollEdgeEffectStyle` where available | `TopAppBar` scroll behaviours | `headerTransparent`, animated header style from the scroll offset |
+| Dynamic Type | Text styles; `@ScaledMetric` | `sp` units; test font scale at 200 % | `allowFontScaling`, `maxFontSizeMultiplier` |
+| Reduced motion | `accessibilityReduceMotion` | System animation scale; gate custom animation | `useReducedMotion()` |
+| Haptics in the same frame as the visual | `.sensoryFeedback(_:trigger:)` | `HapticFeedback` | `expo-haptics` |
+
+**Platform-aware rule for cross-platform apps.** Apple's fluid-interface principles are platform-independent, but the *look* of springs, sheets, materials and back gestures should follow each OS. An Android app should not imitate iOS bounce or iOS glass; it should use Material's motion scheme and predictive back (`android-material-design`). An iOS app should follow the HIG (`ios-hig-design`).
 
 ---
 

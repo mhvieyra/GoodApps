@@ -1,11 +1,13 @@
 ---
 name: gestures
-description: Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, rubber-band, pull to refresh, hold to delete, touch-action, "doesn't follow my finger", "jumps when I let go", "can't grab it mid-animation".
+description: Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture, drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm, or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. The rules apply to native apps (Compose, SwiftUI, React Native) as much as to the web; see the Native mobile section. Triggers on, gesture, drag, swipe, fling, sheet, snap points, rubber-band, pull to refresh, hold to delete, touch-action, "doesn't follow my finger", "jumps when I let go", "can't grab it mid-animation".
 ---
 
 # Gesture-Driven UI
 
 How to build gestures that feel physical. A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over. Every rule below follows from that split.
+
+> **Native apps.** The two-phase model, velocity handoff, distance-or-velocity dismissal, rubber-banding and interruptibility below apply unchanged. The web code and CSS (`touch-action`, `pointer*` events, `transform` writes) are the web mapping: on a native stack use the **Native mobile** section at the end and the build skills `animate-compose`, `animate-swiftui` and `animate-expo`.
 
 ## First decision: build it, or use a solution that exists?
 
@@ -92,6 +94,30 @@ Tracking is direct manipulation — the user is producing the motion — so it s
 ## When it still feels wrong
 
 A "weird" spring is usually fixed by increasing `damping`. A gesture that stutters is a performance problem — check the track-phase rules above first, then use `/improve-animations performance`. To diagnose a feeling you can't name, record the gesture and scrub it frame by frame.
+
+## Native mobile
+
+The same two phases, with the platform's tools. See [../../MOBILE.md](../../MOBILE.md).
+
+| | Jetpack Compose | SwiftUI | React Native / Reanimated |
+| --- | --- | --- | --- |
+| Library or system component first | `ModalBottomSheet`, `SwipeToDismissBox`, `ModalNavigationDrawer`, `PullToRefreshBox`, a reorderable-list library | `.sheet` + `presentationDetents`, `.swipeActions`, `.refreshable`, `.onMove` | `@gorhom/bottom-sheet`, native stack sheet presentation, `FlatList` refresh |
+| Track phase (finger down) | `Animatable.snapTo` per drag delta in `pointerInput` / `detectDragGestures` / `draggable` | `DragGesture.onChanged` writing state with animation disabled; `@GestureState` for the transient offset | `Gesture.Pan().onChange` writing a shared value in a worklet |
+| Release phase | `animateTo` / `animateDecay` seeded with `VelocityTracker` or `onDragStopped` velocity; `AnchoredDraggable` for snap points | `withAnimation(.spring)` in `onEnded`, using `value.velocity` (iOS 17+) and `predictedEndTranslation` | `withSpring(target, { velocity })` or `withDecay` in `onEnd` |
+| Interruption | `animatable.stop()`, read `value` on pointer down | State retargets from the current value; keep the gesture attached while animating | Shared values retarget; `cancelAnimation` on touch down |
+| Cancelled gesture | `pointerInput` is cancelled when a parent takes over; settle to rest | `@GestureState` resets itself when the gesture is cancelled: settle to rest in the state it resets to, and skip both tests | `.onFinalize` with `success === false`: return to rest, skip both tests |
+| Conflicts with scroll | `nestedScroll`, `Modifier.scrollable` axis, `awaitTouchSlop` | Gesture priority (`highPriorityGesture`, `simultaneousGesture`), `ScrollView` axes | `activeOffsetX/Y`, `failOffsetX/Y`, `simultaneousWithExternalGesture` |
+| Hold to confirm | A `pointerInput` press with a timer coroutine; progress is a linear `Animatable` | `LongPressGesture` plus a linear progress animation | `Gesture.LongPress()` with a linear `withTiming` fill, action from a timer or the gesture's own completion |
+| Hit targets | 48 dp (`minimumInteractiveComponentSize`) | 44 pt (`.contentShape`, `.frame(minWidth:minHeight:)`) | `hitSlop` or padding to 48 dp / 44 pt |
+
+Mobile-specific rules:
+
+- **Respect the system back and edge gestures.** Don't start custom horizontal drags in the edge zone. On Android, support predictive back (`PredictiveBackHandler`) for custom surfaces. On iOS, don't override the interactive pop gesture unless you replace it with an equal one.
+- **Give every gesture a non-gesture alternative.** Swipe actions need a visible button or an accessibility action; drag-to-reorder needs move up/down; this is required for TalkBack, VoiceOver, switch control and anyone who can't make the gesture.
+- **Haptics mark the commit, not the movement.** A light tap when a snap point is crossed or an action commits; none during continuous tracking.
+- **Test on a real device**, a release build, the slowest device you support, with a 120 Hz device if you have one. Trackpad-style emulator touch lies.
+- **Reduced motion:** tracking stays (the user makes the motion). Momentum flings, bounce and decorative motion go; the release becomes a short fade or position change.
+- There's no hover and no `touch-action`. The equivalent of `touch-action` is declaring which axis your gesture owns and letting the scroll view own the other.
 
 ---
 

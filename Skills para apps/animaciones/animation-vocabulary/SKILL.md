@@ -1,6 +1,6 @@
 ---
 name: animation-vocabulary
-description: Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS rubber-band scroll" → Rubber-banding). Use when the user asks "what's it called when…", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.
+description: Reverse-lookup glossary that turns a vague description of a web or mobile-app animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS rubber-band scroll" → Rubber-banding). Use when the user asks "what's it called when…", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one.
 ---
 
 # Animation Vocabulary
@@ -13,7 +13,7 @@ If the user runs this skill on its own, with no request attached, reply only wit
 
 Otherwise, start on the request.
 
-Turn a vague description of a motion or effect into the precise term, so the user knows what to ask for.
+Turn a vague description of a motion or effect into the precise term, so the user knows what to ask for. The terms are platform-independent; for a native app, give the term and then, if asked, its implementation from the **Mobile implementation map** at the end.
 
 ## Quick Start
 
@@ -179,6 +179,30 @@ Output:
 - **Spatial consistency** — Animating so an element keeps its identity and position across states, so users never lose track of where things went.
 - **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
 - **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
+
+### Mobile implementation map, where to find each effect on native stacks
+
+Use this only after naming the effect. Platform APIs change; confirm in the docs of the version the project uses. See [../../MOBILE.md](../../MOBILE.md).
+
+| Effect (term) | Jetpack Compose | SwiftUI | React Native / Reanimated |
+| --- | --- | --- | --- |
+| Fade in/out, Cross-fade | `AnimatedVisibility(fadeIn/fadeOut)`, `Crossfade`, `animateFloatAsState` on alpha | `.transition(.opacity)`, `withAnimation` | `FadeIn`/`FadeOut` layout animations, `withTiming` on opacity |
+| Slide in/out | `slideInVertically`, `slideInHorizontally` | `.transition(.move(edge:))` | `SlideInDown`, `SlideInRight`, or `translateY` shared value |
+| Scale / Pop in | `scaleIn`, `graphicsLayer { scaleX; scaleY }` | `.transition(.scale)`, `.scaleEffect` | `ZoomIn`, `withSpring` on scale |
+| Spring | `spring(dampingRatio, stiffness)` | `.spring(duration:bounce:)`, `.smooth`, `.snappy`, `.bouncy` | `withSpring` |
+| Stagger | delayed `tween(delayMillis)` per index, or `animateItem` | `.animation(.default.delay(Double(i) * 0.05), value:)`, `PhaseAnimator` | `FadeIn.delay(i * 50)` |
+| Shared element transition | `SharedTransitionLayout` + `sharedElement` | `matchedGeometryEffect`, `navigationTransition(.zoom)` | Shared transitions in Reanimated or the navigator |
+| Layout animation | `animateContentSize`, `animateItem` | implicit animation on layout state | `LinearTransition`, `LayoutAnimation` |
+| Rubber-banding | overscroll effect; manual damped offset in a drag | `ScrollView` bounce; manual damped offset in `DragGesture` | `ScrollView` bounce; clamp with `interpolate` and extrapolation |
+| Parallax / scroll-linked | `nestedScroll`, scroll state read in `graphicsLayer` | `scrollTransition`, `visualEffect` | `useAnimatedScrollHandler` |
+| Pull to refresh | `PullToRefreshBox` | `.refreshable` | `RefreshControl` |
+| Swipe to dismiss / reveal | `SwipeToDismissBox`, `AnchoredDraggable` | `.swipeActions`, `DragGesture` | Gesture Handler `Swipeable`-style pan |
+| Bottom sheet / Drawer | `ModalBottomSheet` | `.sheet` + `presentationDetents` | `@gorhom/bottom-sheet` or native sheet routes |
+| Skeleton / Shimmer | `Brush` gradient animated with `rememberInfiniteTransition` | `.redacted(reason: .placeholder)` + animated mask | animated gradient or `react-native-skeleton`-style component |
+| Haptic tap | `HapticFeedback` | `.sensoryFeedback` | `expo-haptics` |
+| Looping / Pulse / Breathing | `rememberInfiniteTransition` | `PhaseAnimator`, `.repeatForever` | `withRepeat` |
+| Number ticker | `animateFloatAsState` + formatted text, or `AnimatedContent` per digit | `.contentTransition(.numericText())` | `useDerivedValue` + `AnimatedText`-style component |
+| Reduced motion | Check the system animation scale; gentler variant | `accessibilityReduceMotion` | `useReducedMotion()` |
 
 ---
 

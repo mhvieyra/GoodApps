@@ -5,6 +5,8 @@ description: How to write modern Swift well — modeling with value types, Swift
 
 # Write Swift
 
+> Companion skills: `write-kotlin` for Kotlin and Compose, `animate-swiftui` for SwiftUI animation, `ios-hig-design` for iPhone design rules.
+
 ## Initial Response
 
 If the user runs this skill on its own, with no request attached, reply only with:

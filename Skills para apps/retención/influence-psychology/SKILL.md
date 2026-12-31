@@ -134,7 +134,7 @@ See [references/commitment-consistency.md](references/commitment-consistency.md)
 
 | Context | Social Proof Implementation | Example |
 |---------|----------------------------|---------|
-| **Landing pages** | User count, reviews, logos | "Trusted by 10,000+ companies" |
+| **Landing pages** (and, in an app, the store listing and paywall) | User count, reviews, logos; ratings and review count in the store | "Trusted by 10,000+ companies" |
 | **Signup flow** | Live signups, popular plans | "23 people signed up in the last hour" |
 | **Feature adoption** | Show usage by others | "85% of teams use this feature" |
 

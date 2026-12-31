@@ -187,6 +187,10 @@ See [references/common-designs.md](references/common-designs.md) when a problem 
 
 See [references/reliability-operations.md](references/reliability-operations.md) when hardening for production — health-check patterns, the observability pillars, deployment strategies, disaster-recovery (RPO/RTO), and autoscaling.
 
+## Mobile clients
+
+For an app, the first question is whether you need a server at all: personal, local-first apps often don't. When you do, the client changes the constraints (flaky networks, old versions that never update, battery limits, an untrusted client). See [references/mobile-backend.md](references/mobile-backend.md): offline-first, idempotent writes, sync options, API versioning, push instead of polling, auth and security, observability.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

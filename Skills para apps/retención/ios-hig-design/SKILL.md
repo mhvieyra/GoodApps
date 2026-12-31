@@ -1,6 +1,6 @@
 ---
 name: ios-hig-design
-description: 'Load before you design or review a native iPhone or iPad screen, choose tabs, sheets or navigation, or plan widgets, icons, permission prompts or accessibility, even with all the facts given. Use for "make my app feel native" or "review my SwiftUI screen". For web: refactoring-ui.'
+description: 'Load before you design or review a native iPhone or iPad screen, choose tabs, sheets or navigation, or plan widgets, icons, permission prompts or accessibility, even with all the facts given. Use for "make my app feel native" or "review my SwiftUI screen". Android: android-material-design. Web: refactoring-ui.'
 license: MIT
 metadata:
   author: wondelai

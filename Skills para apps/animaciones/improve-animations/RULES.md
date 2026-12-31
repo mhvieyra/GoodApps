@@ -1,6 +1,6 @@
 # Rules
 
-The rule catalog behind every way to use `improve-animations`: eight categories, what to look for in each, and the exact values to cite. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Never approximate a value that appears here, copy it.
+The rule catalog behind every way to use `improve-animations`: eight categories, what to look for in each, and the exact values to cite. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Never approximate a value that appears here, copy it. The values are web values (CSS curves, milliseconds, `transform`/`opacity`). On a native stack keep the **intent** of each row (decelerating entrance, exit faster than enter, no animation on high-frequency actions, springs for anything touchable) and express it in the project's tokens: `MaterialTheme.motionScheme` or the project's specs in Compose, `.spring(duration:bounce:)` in SwiftUI, the spring configs in `animate-expo` for Reanimated. See [../../MOBILE.md](../../MOBILE.md).
 
 ## 1. Purpose & frequency
 

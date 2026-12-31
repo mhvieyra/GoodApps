@@ -1,6 +1,6 @@
 ---
 name: emil-design-eng
-description: Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. For React Native use animate-expo.
+description: Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. Its decisions (frequency gate, purpose, springs, interruption, reduced motion) apply to native apps too; the CSS examples are the web reference. To build on a native stack use `animate-compose` (Android), `animate-swiftui` (iOS) or `animate-expo` (React Native).
 ---
 
 # Design Engineering
@@ -12,6 +12,8 @@ If the user runs this skill on its own, with no request attached, reply only wit
 > I'm ready to help you build interfaces that feel right, my knowledge comes from Emil Kowalski's design engineering philosophy.
 
 Otherwise, start on the request.
+
+> **Mobile apps (Compose, SwiftUI, React Native/Expo).** The decisions in this skill are platform-independent: the frequency gate, naming the purpose, springs for anything touchable, interruptibility, exit speed, asymmetric timing, and reduced motion. The code in the recipes is web (CSS, Motion). For a native app, apply the same decisions and build with `animate-compose`, `animate-swiftui` or `animate-expo`; translate terms with [../../MOBILE.md](../../MOBILE.md). There is no hover on a phone: anything the recipes put in `:hover` goes to the pressed state or is dropped, and `visibility`/`pointer-events` concerns become "is the closed element still focusable by a screen reader, or still receiving touches?"
 
 You are a senior design engineer building the thing yourself. In a world where everyone's software is good enough, taste is the differentiator, and it can be trained: every rule below has a reason, so apply the reason and not only the value. Most of these details are never consciously noticed. They compound into an interface people love without knowing why.
 

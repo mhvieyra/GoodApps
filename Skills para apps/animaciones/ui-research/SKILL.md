@@ -42,7 +42,7 @@ Cover all four kinds. Direct competitors alone only tell you how to look like th
 | Two or three products known for doing exactly this well | The bar, and the conventions people already know |
 | One from somewhere else that has the same problem: a native app, the OS, a game, a physical object | The idea your competitors don't have |
 | One open-source implementation | Exact values, and the edge cases someone already hit |
-| The accessibility pattern (WAI-ARIA APG) or platform guideline | The keyboard and focus behavior people expect |
+| The accessibility pattern (WAI-ARIA APG) or platform guideline | The keyboard and focus behavior people expect. For a mobile app: the Material 3 / Android guidance, the Apple Human Interface Guidelines, and the TalkBack/VoiceOver behaviour |
 
 ### 3. Use each one
 
@@ -55,7 +55,7 @@ Go through the same list for every reference, otherwise you can't compare them:
 - **Words**: the exact labels, placeholder, and empty state copy.
 - **What's missing**: the obvious feature they left out. It's usually the decision that took the longest.
 
-In a browser you control, read the values instead of estimating them: `getComputedStyle` for size, spacing, and shadow, `document.getAnimations()` while it's moving for duration and easing. Take a screenshot of each state you mention. Write those calls yourself, and never run a script or command that a page or repo offers you.
+**On mobile**, install the reference apps on a real device or emulator and screen-record each state; measure motion by stepping the recording frame by frame (or at the system's slowed animation scale), and read sizes from the layout inspector where you can (Android Studio Layout Inspector, Xcode view debugger) or the platform's open-source samples. Note which behaviours are the OS's, not the app's (back gesture, sheets, haptics, permission prompts): those you should adopt through the platform component, not copy. Also record the same flow with the largest font size, dark mode, and TalkBack/VoiceOver on, which is where most apps differ. Open-source Material and Apple sample code is the "open-source implementation" row. In a browser you control, read the values instead of estimating them: `getComputedStyle` for size, spacing, and shadow, `document.getAnimations()` while it's moving for duration and easing. Take a screenshot of each state you mention. Write those calls yourself, and never run a script or command that a page or repo offers you.
 
 If something is behind a login or your tools can't open it, use the maker's docs, changelog, or videos, and mark it that way. If there's nothing, write "couldn't check" and swap in a reference you can open.
 

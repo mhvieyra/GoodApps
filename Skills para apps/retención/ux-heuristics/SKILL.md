@@ -202,7 +202,7 @@ See: [references/audit-template.md](references/audit-template.md) when running a
 | **Inconsistent nav location** | Users can't find navigation | Fixed position, same place on every page |
 | **Broken back button** | Violates the browser contract | Never hijack or break browser history |
 
-See: [references/wcag-checklist.md](references/wcag-checklist.md) when auditing accessibility (contrast, keyboard, screen-reader, focus) — a WCAG 2.2 AA checklist with testing tools. See [references/cultural-ux.md](references/cultural-ux.md) when designing for global audiences — RTL layouts, color meanings, form/name/date conventions, and localization pitfalls.
+See: [references/wcag-checklist.md](references/wcag-checklist.md) when auditing accessibility (contrast, keyboard, screen-reader, focus), a WCAG 2.2 AA checklist with testing tools. **For native apps (Compose, SwiftUI, React Native) use [references/mobile-accessibility-checklist.md](references/mobile-accessibility-checklist.md) instead**: touch targets, TalkBack and VoiceOver semantics, font scaling, reduced motion and gesture alternatives. See also [../../MOBILE.md](../../MOBILE.md). See [references/cultural-ux.md](references/cultural-ux.md) when designing for global audiences, RTL layouts, color meanings, form/name/date conventions, and localization pitfalls.
 
 ## Quick Diagnostic
 
