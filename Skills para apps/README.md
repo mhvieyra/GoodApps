@@ -10,38 +10,37 @@ Las skills vienen de tres fuentes (ver las licencias en el repositorio) y estaba
 
 ## Cómo usar este repositorio con Claude
 
-Claude Code solo carga skills desde `.claude/skills/<nombre>/SKILL.md`, una carpeta por skill. Acá están agrupadas en subcarpetas, así que primero hay que instalarlas con el script del repositorio:
+El repositorio se usa leyéndolo: no hace falta instalar nada. El archivo `CLAUDE.md` de la raíz le dice a Claude qué es el repo y por dónde empezar.
 
-```bash
-./instalar.sh
-```
-
-Eso las deja en `~/.claude/skills`, disponibles en todos tus proyectos. Para instalarlas solo en una app:
-
-```bash
-./instalar.sh --proyecto ../mi-app
-```
-
-Otras opciones: `--desinstalar` quita lo que instaló el script, y `--forzar` pisa skills ajenas con el mismo nombre (por defecto no las toca). Para actualizar, `git pull` y volver a correrlo. El script usa `bash`; en Windows sirve desde Git Bash o WSL. Después de instalar, abrí Claude Code de nuevo.
-
-### Cómo pedir una app
+**Opción 1: trabajar dentro del repo.** Abrí Claude Code en tu copia de `GoodApps` y pedí:
 
 ```text
-Quiero hacer una app de [idea en una frase] para [quién la usaría].
-Usá la skill design-for-retention y llevame de la idea a un diseño
-pensado para retención en la primera semana. No decidas la parte
-técnica: la elijo yo. Preguntame lo que necesites en un solo mensaje
-y guardá el resultado en docs/RETENTION-DESIGN.md.
+Quiero hacer una app para llevar el registro de los libros que leo,
+para gente que quiere leer más pero no mantiene el hábito.
+Usá este repo para diseñarla y construirla. Creá la app en la carpeta
+apps/lectura. La tecnología la elijo yo: Jetpack Compose.
 ```
 
-Con el diseño hecho, se construye pidiendo cada pieza con el stack elegido: «implementá la primera sesión en Compose siguiendo docs/RETENTION-DESIGN.md».
+**Opción 2: tu app en otro repo, con GoodApps como referencia.** Decile que lea el repo antes de empezar:
+
+```text
+Voy a hacer una app de [idea]. Leé primero el CLAUDE.md del repo
+GoodApps y usalo como guía para diseñarla y construirla.
+```
+
+En ese caso hay que pedírselo: el `CLAUDE.md` de un repo que está al lado no se carga solo.
+
+Claude hace preguntas, diseña la retención de la primera semana (`docs/RETENTION-DESIGN.md`), te muestra las decisiones que más pesan y, con tu aprobación, construye la app con la plataforma que elijas.
 
 Otros pedidos útiles:
 
 - App que ya existe: «Usá `grow-app` para ver por qué no vuelven los usuarios» o «Usá `improve-app` para arreglar este flujo».
 - Una pieza suelta: `aha-moment`, `week-one-playbook`, `reengagement`, `ux-writing-app`, `store-presence`.
 - Revisar una pantalla: `steve-jobs-design-review` o `ux-heuristics`.
-- `prototype` y `learn-taste` no se activan solas: se invocan con `/prototype` y `/learn-taste`.
+
+### Instalación opcional
+
+`./instalar.sh` convierte las guías en comandos de Claude Code (por ejemplo `/design-for-retention`). No es necesario. Detalles: `./instalar.sh --help`. Opciones: `--proyecto RUTA` (solo una app), `--desinstalar` y `--forzar`.
 
 ## Cómo está organizado
 
