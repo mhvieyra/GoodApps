@@ -282,6 +282,17 @@ Observation → Idea Generation → Prototyping → Testing → (iterate)
 
 Two specifics that change how you run this loop: in **Observation**, don't ask users what they want (they don't know) — watch for workarounds and frustrations in real contexts. In **Testing**, use real users not designers — 5 reveal ~85% of problems, so observe behavior over opinions and iterate.
 
+## Mobile apps: affordances without hover
+
+Norman's principles apply to screens as they do to doors. A phone adds constraints to the signifiers (see [../../MOBILE.md](../../MOBILE.md)):
+
+- **There is no hover, no cursor and no tooltip to discover a control.** The signifier must be visible: a label, an icon people know, a visible edge or shadow, a chevron. If an action needs a gesture (swipe, long-press, pinch), add a visible cue and an alternative path, because a gesture is an invisible affordance.
+- **Mappings:** put the primary action where the thumb reaches (bottom third), keep navigation in the same place on every screen, and mirror the physical direction of movement (a panel that enters from the right leaves to the right).
+- **Feedback:** immediate response on touch-down, a visible result, and haptics where the platform expects them. A tap that seems to do nothing gets tapped again.
+- **Constraints and error prevention:** use the right keyboard, pickers instead of free text, disabled states with a visible reason, undo instead of "are you sure?".
+- **Conceptual models follow the platform:** back, share, sheets and tabs behave like the rest of the OS (`android-material-design`, `ios-hig-design`). Where you break the convention, you pay for it in learning.
+- **Fat-finger errors are design errors:** targets of at least 48 dp / 44 pt, spacing between destructive and safe actions.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

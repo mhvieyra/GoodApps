@@ -53,7 +53,7 @@ Before sending, check:
 | 5 | microinteractions | Does every action feel alive, or dead? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
 | 6 | made-to-stick | Do the in-app words land, or read as jargon? | Extends docs/POSITIONING.md, docs/EXPERIMENTS.md |
 | 7 | influence-psychology | Do the paywall and upgrade moments persuade honestly? | Extends docs/POSITIONING.md, docs/EXPERIMENTS.md |
-| 8 | high-perf-browser | Does the app feel fast where users touch it? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
+| 8 | high-perf-browser (web) / improve-animations performance (native) | Does the app feel fast where users touch it? | Extends docs/DESIGN.md, docs/EXPERIMENTS.md |
 | 9 | steve-jobs-design-review | Is the whole experience insanely great, or just better? | Extends docs/PRODUCT.md, docs/DESIGN.md, docs/EXPERIMENTS.md |
 
 ## Operating Rules
@@ -76,7 +76,7 @@ Ask these before creating the tracker:
 1. **What is the app, and what job did users hire it to do — in their words?** (Anchors Phase 1; gates every later phase.)
 2. **Where does it feel roughest** — confusing screens, dead interactions, amateur UI, weak copy, pushy upgrade prompts, or sluggishness? (Sets the entry phase and front-loads a fix phase.)
 3. **What evidence do you have** — recordings, support tickets, reviews, funnel drop-off, usage analytics? ("None" routes to the optional continuous-discovery phase.)
-4. **What platform(s) does the app run on** — web, native iOS, both? (Gates Phase 8 and optional ios-hig-design; no browser surface with smooth native perf skips Phase 8.)
+4. **What platform(s) and stack does the app run on**, web, native iOS (SwiftUI), native Android (Jetpack Compose), React Native/Expo, or several? (Gates Phase 8, browser metrics for web, the mobile variant for native, and the optional ios-hig-design and android-material-design phases; no browser surface and smooth native perf skips Phase 8.)
 5. **Which in-app surfaces sell or upsell** — paywall, upgrade prompt, trial nudge, badges — and are the scarcity and social-proof claims true today? (Scopes Phase 7 and the honesty guardrail.)
 6. **Which flow leaks the most users or draws the most tickets?** (Targets Phases 2-3, 5, and 8.)
 7. **Do you already have positioning, design, or customer docs** (POSITIONING.md, DESIGN.md, CUSTOMER.md)? (Phases 1, 4, 6, 7 build on them.)
@@ -187,7 +187,10 @@ the plan. Done when `docs/IMPROVE-APP-PLAN.md` exists with every phase statused 
 
 **Done when:** each upsell surface names its lead principle and honest copy, every scarcity/social-proof claim is verified true or cut, decisions are reversible, and changes are queued as experiments.
 
-### Phase 8 — Make it feel fast where users touch it (high-perf-browser)
+### Phase 8, Make it feel fast where users touch it (high-perf-browser, or the mobile variant)
+
+**Native mobile variant (Compose, SwiftUI, React Native/Expo).** The browser metrics below (INP, LCP, CLS) don't exist in an app. Use the same logic with mobile metrics: **cold start and time to first usable screen**, **frame time and dropped frames on the key interactions**, **app-not-responding / hang rate**, **crash rate**, memory, and battery. Measure on a real, slow device in a release build; use Android vitals and Macrobenchmark, Xcode Organizer, MetricKit and Instruments, and the field data of each store console as the lines in the sand, and record the baselines as performance rows. Hide remaining latency with skeletons and optimistic updates over local data. For animation jank invoke `improve-animations performance` (see its PERFORMANCE-MOBILE.md). See [../../MOBILE.md](../../MOBILE.md).
+
 
 **Purpose:** Fix perceived slowness on the interactions and entry views users feel — speed is part of the experience, not a back-end afterthought.
 
@@ -220,6 +223,7 @@ the plan. Done when `docs/IMPROVE-APP-PLAN.md` exists with every phase statused 
 | Skill | Add when | Artifact |
 |---|---|---|
 | ios-hig-design | the app ships natively on iOS | Extends docs/DESIGN.md |
+| android-material-design | the app ships natively on Android (Compose or React Native) | Extends docs/DESIGN.md |
 | lean-ux | a risky fix deserves a cheap experiment before a full build | Extends docs/EXPERIMENTS.md |
 | continuous-discovery | improvement ideas come from opinions, not weekly user contact | Extends docs/CUSTOMER.md |
 | improve-retention | first-run activation friction shows up in the audits (full retention engine: grow-app) | Extends docs/PRODUCT.md |

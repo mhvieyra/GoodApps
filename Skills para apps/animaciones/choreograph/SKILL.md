@@ -124,7 +124,7 @@ An idle animation that invites interaction (a hand that occasionally taps, an ic
 
 ## Reduced Motion
 
-Collapse the choreography; don't just shorten it. Under `prefers-reduced-motion: reduce`, drop the delays and the movement, keep the opacity, and let the group appear together. If the sequence *is* the explanation (a step-by-step illustration), jump between its frames instead of animating between them.
+Collapse the choreography; don't just shorten it. Under `prefers-reduced-motion: reduce` (on mobile: the system's remove-animations setting, `accessibilityReduceMotion`, or `useReducedMotion()`), drop the delays and the movement, keep the opacity, and let the group appear together. If the sequence *is* the explanation (a step-by-step illustration), jump between its frames instead of animating between them.
 
 ## Implementation
 
@@ -132,6 +132,7 @@ Pick the lightest tool that can express the relationships. Recipes for each are 
 
 - **CSS:** a per-item `--delay` custom property with shrinking gaps, on a keyframe with `animation-fill-mode: both` so delayed items don't flash their final state first. Best for one-shot entrances.
 - **Motion, declarative:** variants with `delayChildren: stagger(...)` on the parent. `stagger` takes `from` and `ease`, which give you non-uniform delays for free. Use this for groups that enter and exit with React state.
+- **Native mobile.** Same relationships, different tools. *Compose:* `updateTransition` for values that change together, per-item `tween(delayMillis = …)` for a stagger (first few items only), `AnimatedVisibility` with `enter`/`exit` for groups, `animateItem()` so siblings close the gap. *SwiftUI:* `withAnimation` on one state change, `.animation(.default.delay(...), value:)` for staggers, `PhaseAnimator` for sequences, `KeyframeAnimator` for a multi-property timeline, `matchedGeometryEffect` for morphs. *React Native / Reanimated:* entering/exiting layout animations with `.delay()`, `LinearTransition` for siblings closing the gap, `withSequence` and `withDelay` for sequences, all on the UI runtime. Cap stagger to the visible items; don't animate off-screen rows. See `animate-compose`, `animate-swiftui`, `animate-expo`.
 - **Motion, imperative (`useAnimate`):** use it only when several elements coordinate across several events (hover, click, idle timer) and you need to await completion. It's more powerful and much harder to maintain, so don't use it for a simple stagger.
 
 ## Workflow

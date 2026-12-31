@@ -229,6 +229,10 @@ Optimizing onboarding for habit formation:
 - [ ] Clear path back to the trigger; external triggers sent at appropriate times
 - [ ] Progression through the Hook is measured
 
+## Mobile triggers: notifications, widgets, badges
+
+On a phone the external trigger is mostly a push notification, a badge or a widget, and the platforms control permission and delivery. See [references/mobile-notifications.md](references/mobile-notifications.md): earning the permission, notification design, channels, widgets and live surfaces, measuring opt-out, and ethics.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

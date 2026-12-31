@@ -1,6 +1,6 @@
 ---
 name: refactoring-ui
-description: 'Load before you restyle, build or review a web screen, fix its layout, spacing, contrast or clutter, choose or repair its colors, or add dark mode, even with all the facts given. Use for "make this look better", "my UI looks off" or "tidy this dashboard". People get lost: ux-heuristics.'
+description: 'Load before you restyle, build or review a web or native app screen (Compose, SwiftUI, React Native), fix its layout, spacing, contrast or clutter, choose or repair its colors, or add dark mode, even with all the facts given. Use for "make this look better", "my UI looks off" or "tidy this dashboard". People get lost: ux-heuristics.'
 license: MIT
 metadata:
   author: wondelai
@@ -10,6 +10,8 @@ metadata:
 # Refactoring UI Design System
 
 A practical, opinionated approach to UI design. Apply these principles when generating frontend code, reviewing designs, or advising on visual improvements.
+
+> **Native mobile apps.** The principles (hierarchy, grayscale first, constrained scales, one job per colour, depth, spacing) hold on a phone. The examples are web: CSS, hover, `px`/`rem`, breakpoints, `:focus-visible`. For Compose, SwiftUI or React Native read [references/mobile.md](references/mobile.md) alongside this file: it translates units and scales, replaces hover with pressed states and touch targets, and covers safe areas, font scaling and dark mode. Platform rules: `android-material-design`, `ios-hig-design`. Dictionary: [../../MOBILE.md](../../MOBILE.md).
 
 ## Core Principle
 

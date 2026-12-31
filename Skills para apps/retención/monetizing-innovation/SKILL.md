@@ -208,6 +208,10 @@ See [references/monetization-models.md](references/monetization-models.md) when 
 
 **Ethical boundary:** Behavioral tactics must frame real value, never manufacture it — anchors, decoys, and endings become deception the moment the claims behind them are false.
 
+## Mobile apps and store billing
+
+In a native app the channel is the App Store or Google Play: their billing, fees, review rules and per-country pricing shape the model. See [references/app-store-billing.md](references/app-store-billing.md) when pricing an app: which models fit, subscription mechanics (trials, paywall placement, restore, grace periods), implementation notes and common mistakes. Verify current store policies before committing.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

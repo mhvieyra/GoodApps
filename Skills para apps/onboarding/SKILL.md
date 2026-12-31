@@ -350,6 +350,19 @@ Before writing any code, understand:
 - State management approach
 - How the app currently handles first-launch detection
 
+**Stack notes (Kotlin + Compose, Swift + SwiftUI, React Native + Expo).** Build the flow with the platform's own tools and keep it consistent with the app's design system:
+
+| | Jetpack Compose | SwiftUI | React Native / Expo |
+| --- | --- | --- | --- |
+| Flow and navigation | A nested `NavHost` or a pager with a state holder (`ViewModel`) that owns answers and progress; system back moves one step back | `NavigationStack` with a path, or a `TabView` in page style, with an `@Observable` model | Expo Router group (for example `app/(onboarding)/`) or a stack navigator; answers in a store |
+| Progress bar | `LinearProgressIndicator` or a custom one driven by a lambda-read `Float` | `ProgressView` or a custom shape | Reanimated shared value driving width/scale |
+| Persisted answers and first-launch flag | DataStore (preferences) or Room | `UserDefaults` / `@AppStorage`, or SwiftData | `expo-secure-store` for sensitive values, AsyncStorage or MMKV for the rest |
+| Notification permission | `POST_NOTIFICATIONS` runtime request (Android 13+), channels created first | `UNUserNotificationCenter` request after a pre-prompt | `expo-notifications` `requestPermissionsAsync`, after a pre-prompt |
+| Haptics and transitions | `HapticFeedback`; `animate-compose` | `.sensoryFeedback`; `animate-swiftui` | `expo-haptics`; `animate-expo` |
+| Paywall | Play Billing (or a wrapper) | StoreKit 2 (or a wrapper) | A wrapper such as RevenueCat, or the platform libraries through a config plugin |
+
+Rules that apply on every stack: every screen is usable with the largest font size, dark mode, TalkBack/VoiceOver and the keyboard open; touch targets are at least 48 dp / 44 pt; the back gesture works and never loses answers; the flow resumes where it left off after the app is killed; and the first-launch flag is set only after the final step. See `android-material-design`, `ios-hig-design` and [../MOBILE.md](../MOBILE.md). For permission timing see `hooked-ux` → `references/mobile-notifications.md`; for the paywall see `monetizing-innovation` → `references/app-store-billing.md`.
+
 ### Step 2: Build Screen by Screen
 
 For each screen in the blueprint:

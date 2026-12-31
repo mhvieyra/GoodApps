@@ -1,6 +1,6 @@
 ---
 name: improve-animations
-description: Review, audit, and fix motion that already exists, in a diff, a component, or a whole app. Use when asked to review or improve animations, when one is janky, choppy, or drops frames, when asked why it's slow or whether `will-change` helps, when motion jumps, restarts, or ignores clicks if interrupted, when there's too much animation, or to find what should animate and doesn't. For building one new animation use emil-design-eng.
+description: Review, audit, and fix motion that already exists, in a diff, a component, or a whole app. Use when asked to review or improve animations, when one is janky, choppy, or drops frames, when asked why it's slow or whether `will-change` helps (web), why a Compose, SwiftUI or React Native animation hitches, when motion jumps, restarts, or ignores clicks if interrupted, when there's too much animation, or to find what should animate and doesn't. For building one new animation use emil-design-eng, or `animate-compose`, `animate-swiftui`, `animate-expo` on native stacks.
 ---
 
 # Improving Animations
@@ -14,7 +14,9 @@ One skill for the motion that's already in your code, with six ways to use it. E
 | `find` | What should animate and doesn't? | No | [FIND.md](FIND.md) |
 | `remove` | What animates and shouldn't? | Yes, only to subtract | [REMOVE.md](REMOVE.md) |
 | `interrupt` | What jumps, restarts, or ignores clicks when it's interrupted halfway? | Yes | [INTERRUPT.md](INTERRUPT.md) |
-| `performance` | Why does it drop frames? | Only when asked to fix it | [PERFORMANCE.md](PERFORMANCE.md) |
+| `performance` | Why does it drop frames? | Only when asked to fix it | [PERFORMANCE.md](PERFORMANCE.md) (web) or [PERFORMANCE-MOBILE.md](PERFORMANCE-MOBILE.md) (Compose, SwiftUI, React Native) |
+
+> **Native apps.** The six ways work on Compose, SwiftUI and React Native code as they do on web. The files are written with web examples (CSS, `will-change`, DevTools): where a rule names a web tool, use the mobile equivalent from [../../MOBILE.md](../../MOBILE.md), and for `performance` read [PERFORMANCE-MOBILE.md](PERFORMANCE-MOBILE.md) instead of [PERFORMANCE.md](PERFORMANCE.md). Judge feel on a release build on the slowest supported device.
 
 ## Initial Response
 

@@ -8,7 +8,7 @@ Skeletons for every docs/ file this journey writes. If a file exists, extend it 
 # Create an App Plan
 
 ## Context
-Intake answers, date started, project specifics. Note whether shipping native iOS (gates Phase 8).
+Intake answers, date started, project specifics. Note which platforms and stack ship, iOS (SwiftUI), Android (Compose), React Native/Expo (gates Phase 8).
 
 ## Phase Status
 | Phase | Skill | Status | Artifact | Date |
@@ -20,7 +20,7 @@ Intake answers, date started, project specifics. Note whether shipping native iO
 | 5 | clean-code | pending | TESTING.md | |
 | 6 | pragmatic-programmer | pending | TESTING.md, TECH-DEBT.md | |
 | 7 | system-design | pending | ARCHITECTURE.md | |
-| 8 | ios-hig-design | pending | DESIGN.md | |
+| 8 | ios-hig-design / android-material-design | pending | DESIGN.md | |
 | 9 | 37signals-way | pending | PRODUCT.md, STRATEGY.md | |
 | 10 | software-design-philosophy | pending | TECH-DEBT.md, ARCHITECTURE.md | |
 Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>

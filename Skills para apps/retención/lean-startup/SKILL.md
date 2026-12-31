@@ -92,7 +92,7 @@ The version of a new product that allows maximum validated learning with the lea
 |------|------------|-------------|---------|
 | **Concierge** | Openly manual service, delivered by hand to a few customers | Test if solution is valuable | Food on the Table (manual meal planning) |
 | **Wizard of Oz** | Fake automation, manual backend | Test if automation is needed | Zappos (no inventory, bought shoes retail) |
-| **Smoke test** | Landing page + signup, no product | Test demand before building | Dropbox video (explained concept, measured signups) |
+| **Smoke test** | Landing page + signup, no product (for an app: a store-style page with a waitlist, a fake-door button inside an existing app, or a TestFlight / Play internal-testing build of one flow) | Test demand before building | Dropbox video (explained concept, measured signups) |
 | **Single feature** | One core feature only | Test which feature is most valuable | Twitter (just status updates) |
 | **Piecemeal** | Combine existing tools | Test workflow before custom build | Groupon (WordPress + email) |
 

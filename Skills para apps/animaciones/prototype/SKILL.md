@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right.
+description: Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Works for web and for native apps (Compose, SwiftUI, React Native/Expo), where the picker is a debug-only screen on the device.
 disable-model-invocation: true
 ---
 
@@ -40,7 +40,7 @@ One thing per run. If the description spans multiple components ("the dashboard"
 
 Before designing anything, map the ground the variants must stand on:
 
-- **Stack**: framework, styling system (Tailwind, CSS modules, vanilla), motion library if any.
+- **Stack**: framework, styling system (Tailwind, CSS modules, vanilla), motion library if any. For a native app: Compose, SwiftUI or React Native/Expo, the theme and token objects, and the motion library (`animate-compose`, `animate-swiftui`, `animate-expo`).
 - **Tokens**: colors, radii, spacing, fonts, easing/duration variables. Variants use these — every variant should look like it could ship in this product tomorrow.
 - **Personality**: playful consumer app or crisp dashboard? This bounds how far the boldest variant may go.
 - **Context**: where the piece renders — against what background, beside what neighbors, at what sizes.
@@ -62,7 +62,7 @@ Two branches, by what exists:
 - **In a project with a dev server** — an isolated route or page (`/prototypes/<slug>`, or the framework's equivalent), one file per variant plus a small harness file. Nothing imports from the prototype surface into production code.
 - **No project / static context** — a single self-contained HTML file (inline CSS/JS) the user can open directly in a browser.
 
-The picker's markup, styles, keyboard wiring, and placement come from [PICKER.md](PICKER.md), verbatim — load it now and build exactly that. Beyond the picker itself, the harness must render **one variant at a time, full size, in realistic surrounding context** — a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. Switching is **instant** — flipping is a 100+/session action; by the frequency rule the variant swap gets no animation.
+**On a native app, the picker is a debug-only screen on the device: follow [PICKER-MOBILE.md](PICKER-MOBILE.md) instead of PICKER.md** (no HTML, no keyboard shortcuts; touch, safe areas and haptics must all work). On web, the picker's markup, styles, keyboard wiring, and placement come from [PICKER.md](PICKER.md), verbatim, load it now and build exactly that. Beyond the picker itself, the harness must render **one variant at a time, full size, in realistic surrounding context**, a toast needs a page behind it, a card needs siblings, a button needs a form. Side-by-side thumbnails distort spacing and scale; never judge UI at postage-stamp size. Switching is **instant**, flipping is a 100+/session action; by the frequency rule the variant swap gets no animation.
 
 ### Phase 5 — Verify and hand off
 

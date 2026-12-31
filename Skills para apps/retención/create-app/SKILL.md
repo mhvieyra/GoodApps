@@ -48,7 +48,7 @@ Before sending, check:
 | 5 | clean-code | Is each function readable and tested? | Creates docs/TESTING.md |
 | 6 | pragmatic-programmer | Which habits keep it healthy? | Extends docs/TESTING.md + docs/TECH-DEBT.md |
 | 7 | system-design | How big must it really be? | Extends docs/ARCHITECTURE.md |
-| 8 | ios-hig-design | Does it feel native on iOS? | Extends docs/DESIGN.md — iOS only |
+| 8 | ios-hig-design / android-material-design | Does it feel native on each platform it ships on? | Extends docs/DESIGN.md, native clients only (iOS, Android, or both) |
 | 9 | 37signals-way | What ships, and what is cut? | Extends docs/PRODUCT.md + docs/STRATEGY.md |
 | 10 | software-design-philosophy | Where is complexity hiding? | Extends docs/TECH-DEBT.md + docs/ARCHITECTURE.md |
 
@@ -72,14 +72,14 @@ Ask these before creating the tracker:
 1. What is the app idea in one sentence, and what is the riskiest belief behind it? (Gates Phase 1; if the job the app is hired for is fuzzy, add the jobs-to-be-done optional phase.)
 2. Is the underlying idea already validated with behavioral evidence, or still a hunch? (Phase 1 is a GATE: with evidence in hand, record it and mark the phase done; without it, the phase may be deferred, never skipped. If paying customers already exist you may be in the wrong journey — improve-app or grow-app.)
 3. What is the stage — weekend prototype, funded build toward launch, or a team forming around it? (A prototype leans on Phases 1-3 and 10; a forming team may add inspired-product.)
-4. Will you ship a native iOS client? (Yes keeps Phase 8; no skips it.)
+4. Which platforms and stack will you ship, iOS (SwiftUI), Android (Jetpack Compose), or both through React Native/Expo? (Any native client keeps Phase 8: iOS runs `ios-hig-design`, Android runs `android-material-design`, React Native runs both and decides per screen what differs. Web-only skips it.)
 5. Do you have customers to talk to, or must you find them? (Gates the human evidence loop in Phases 1-2 and optional mom-test / continuous-discovery.)
 6. What load do you expect in the first months — daily active users and actions per day? (Feeds Phase 7 capacity math and stops premature scaling.)
 7. Solo build or team, and who owns shipping cadence? (Gates Phase 9 shaping.)
 
-Phase-skip heuristics: skip Phase 2 when the core flow is already tested or trivial; skip Phase 8 unless shipping native iOS; skip Phase 7 only when load is obviously tiny — but still record the estimate; for a weekend prototype, run Phases 3-6 as one pass but never skip the Dependency Rule.
+Phase-skip heuristics: skip Phase 2 when the core flow is already tested or trivial; skip Phase 8 unless shipping a native iOS or Android client (including React Native/Expo); skip Phase 7 only when load is obviously tiny, but still record the estimate; for a weekend prototype, run Phases 3-6 as one pass but never skip the Dependency Rule.
 
-Then create `docs/CREATE-APP-PLAN.md` from the template with every phase statused, marking Phase 8 iOS-conditional. Done when `docs/CREATE-APP-PLAN.md` exists with every phase statused and the user has confirmed the plan.
+Then create `docs/CREATE-APP-PLAN.md` from the template with every phase statused, marking Phase 8 native-conditional. Done when `docs/CREATE-APP-PLAN.md` exists with every phase statused and the user has confirmed the plan.
 
 ## Phases
 
@@ -181,13 +181,13 @@ Then create `docs/CREATE-APP-PLAN.md` from the template with every phase statuse
 
 **Done when:** the capacity estimate is recorded, the deferred scaling techniques are listed explicitly, and any cache or queue is justified by a number.
 
-### Phase 8 — Make it feel native (ios-hig-design) — iOS only
+### Phase 8, Make it feel native (ios-hig-design / android-material-design), native clients only
 
-**Purpose:** Make an iPhone client feel native — the basis of iOS users' trust. Run only when shipping a native iOS client (decided at intake); skip otherwise.
+**Purpose:** Make each native client feel native, the basis of users' trust on that platform. Run for every platform decided at intake (iOS, Android, or both); skip only for web-only. For Android the equivalents are: touch targets of at least 48 dp, edge-to-edge with window insets, `NavigationBar` or `NavigationRail` by window size, Material colour roles with dynamic color and dark theme, predictive back, notification channels and the Android 13 notification permission, and TalkBack. For React Native/Expo, use the platform's native navigation and components so the app doesn't imitate the other OS (see `android-material-design`, `ios-hig-design` and [../../MOBILE.md](../../MOBILE.md)).
 
 **Brief (fallback):** Stay out of the way of the content, build on patterns people already know, and make mistakes easy to undo. Respect safe areas (Dynamic Island, home indicator); every touch target at least 44x44 pt; semantic colors (Color(.label), Color(.systemBackground)) so Dark Mode is automatic; semantic text styles for Dynamic Type; native navigation — tab bars for primary destinations, NavigationStack for drill-down, sheets for focused tasks, never a hamburger menu. Accessibility is first-class: a label on every control, and VoiceOver can complete every task.
 
-**Invoke:** Use the `ios-hig-design` skill with the app's key screens. Ask for a HIG review of safe areas, 44pt targets, semantic colors and type, native navigation, and accessibility labels.
+**Invoke:** Use the `ios-hig-design` skill (iPhone, iPad) and/or the `android-material-design` skill (Android) with the app's key screens. Ask for a platform review of safe areas or insets, touch targets (44 pt / 48 dp), semantic colors and type, native navigation, and accessibility labels. Use `animate-swiftui`, `animate-compose` or `animate-expo` when the review finds motion gaps.
 
 **Decide with the user:** Which screens are in scope for the first review? Any deliberate platform deviations, and are they justified?
 

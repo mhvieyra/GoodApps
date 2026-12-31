@@ -1,5 +1,7 @@
 # Performance
 
+> **Web file.** For Jetpack Compose, SwiftUI or React Native/Expo, read [PERFORMANCE-MOBILE.md](PERFORMANCE-MOBILE.md) instead. The principles here (name the cause, measure on a real device, cheap properties first) carry over.
+
 One of the six ways to use `improve-animations`. **Diagnoses first, and edits code only when asked to fix it.** Finds why an animation drops frames, and gets it back inside the frame budget.
 
 It does not pick easing or duration (that's `emil-design-eng`), judge whether the motion should exist (that's `remove`), or handle React Native's threads (that's `animate-expo`). The question here is never "does it look right?" but "does each frame finish in time?".

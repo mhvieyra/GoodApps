@@ -196,6 +196,19 @@ See: [references/signature-moments.md](references/signature-moments.md) for when
 
 **Ethical boundary:** A "smart default" must serve the user, not the business -- never pre-check marketing opt-ins, paid add-ons, or data-sharing as the default choice.
 
+## Mobile apps (Compose · SwiftUI · React Native)
+
+The Saffer structure (trigger, rules, feedback, loops and modes) is the same. What changes is the vocabulary. See [../../MOBILE.md](../../MOBILE.md).
+
+- **Triggers have no hover.** Anything that appears on hover on the web appears on press, long-press (as a shortcut, never the only way), swipe (with a visible alternative) or is always visible. A trigger needs a 48 dp / 44 pt target.
+- **Feedback channels:** visual change on touch-down (ripple on Android, highlight or scale on iOS), **haptics** in the same frame (`HapticFeedback`, `.sensoryFeedback`, `expo-haptics`), and sound only when the user opted in. Never a haptic on high-frequency actions or during continuous tracking.
+- **System microinteractions you get for free:** pull to refresh, switches, text-field focus, keyboard behaviour, back gesture. Use the platform control before building a custom one.
+- **Loading and progress:** skeletons in place of content; progress for anything over about a second; never a blocking spinner for something short. Keep the user's data visible while refreshing.
+- **Errors as people type:** validate on blur or on submit, not on every keystroke; place the message next to the field; announce it to TalkBack and VoiceOver.
+- **Undo over confirmation:** a snackbar or toast with Undo for reversible actions; a dialog only when it can't be undone.
+- **Reduced motion and accessibility:** the microinteraction still works with animations off, and the state change is exposed to screen readers.
+- Build the motion with `animate-compose`, `animate-swiftui` or `animate-expo`.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

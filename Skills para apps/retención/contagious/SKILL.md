@@ -264,6 +264,10 @@ See: [references/viral-content-patterns.md](references/viral-content-patterns.md
 | Build community | Public + Social Currency | Visible membership tiers and contribution badges |
 | Launch virally | Emotion + Stories | Remarkable origin story + emotionally charged demo |
 
+## Mobile sharing
+
+In an app, sharing runs through the system share sheet, deep links and the store page. See [references/mobile-sharing.md](references/mobile-sharing.md): sharing a designed artifact, rich link previews, universal and app links with deferred deep links, referral flows, review prompts and measurement.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |

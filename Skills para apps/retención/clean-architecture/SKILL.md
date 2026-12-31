@@ -182,6 +182,10 @@ See [references/solid-principles.md](references/solid-principles.md) when applyi
 
 See [references/boundaries.md](references/boundaries.md) when deciding where to draw a boundary, choosing full vs. partial, or applying the Humble Object pattern — also covers services as boundaries, test boundaries, and Main as the ultimate plugin.
 
+## Mobile apps
+
+The layers and the dependency rule are the same in an Android, iOS or React Native app; the platform just tempts you to mix them (Activities, view controllers, composables and components holding rules). See [references/mobile-architecture.md](references/mobile-architecture.md) when structuring a mobile app: layers in app terms, one state holder per screen (ViewModel, `@Observable`, store), local-first data, mapping at the boundary and testing by layer. Pairs with `write-kotlin` and `write-swift`.
+
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |
